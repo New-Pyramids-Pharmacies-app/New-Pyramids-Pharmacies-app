@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a3366">
+  <title>صيدليات نيو بيراميدز</title>
+  <style>
+    :root {
+      --navy: #0a3366;
+      --navy-deep: #062247;
+      --blue: #0d5a96;
+      --blue-soft: #e8f1f9;
+      --accent-line: #0d5a96;
+      --white: #ffffff;
+      --bg-page: #f4f7fb;
+      --bg-band: #e9eff6;
+      --border: #d5e0ec;
+      --ink: #0a2540;
+      --ink-muted: #4b5e73;
+      --orange: #f97316;
+      --orange-deep: #ea580c;
+      --yellow: #facc15;
+      --amber: #f59e0b;
+      --whatsapp: #16a34a;
+      --whatsapp-deep: #15803d;
+      --facebook: #1877f2;
+      --maps: #0d5a96;
+      --radius-card: 20px;
+      --radius-btn: 16px;
+      --radius-pill: 100px;
+      --shadow-card: 0 10px 30px rgba(10, 51, 102, 0.10);
+      --shadow-sm: 0 4px 14px rgba(10, 51, 102, 0.08);
+      --shadow-offer: 0 10px 26px rgba(234, 88, 12, 0.32);
+      --font-ar: 'Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-page);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.55;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Enlarged faint (~6% opacity) logo background watermark across the whole page */
+    .bg-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bg-watermark img {
+      width: min(128vw, 560px);
+      height: auto;
+      opacity: 0.06;
+      filter: grayscale(15%);
+      user-select: none;
+      transform: translateY(4%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(244, 247, 251, 0.55);
+      box-shadow: 0 0 48px rgba(10, 51, 102, 0.08);
+    }
+
+    /* Sticky White Header (inspired by reference design language) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--navy);
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1.5px solid var(--navy);
+      flex-shrink: 0;
+      background: var(--navy);
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-back-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .nav-back-btn.visible {
+      display: inline-flex;
+    }
+
+    .nav-back-btn:active {
+      transform: scale(0.96);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Reference-inspired minimal 3-ring vertical menu button */
+    .menu-trigger {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .menu-trigger:hover,
+    .menu-trigger:active {
+      background: var(--blue-soft);
+    }
+
+    .menu-ring {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.8px solid var(--blue);
+      display: block;
+    }
+
+    /* Screens */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Deep Navy Hero Band (matching reference hero + overlapping white card) */
+    .hero-cover {
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 70%, #0b3c75 100%);
+      padding: 20px 20px 58px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(13, 90, 150, 0.35), transparent 68%);
+      pointer-events: none;
+    }
+
+    .cover-logo-frame {
+      position: relative;
+      z-index: 1;
+      width: min(74vw, 270px);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--navy);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.14);
+    }
+
+    .cover-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Compact Navy Hero for Branch & Offers Screens */
+    .sub-hero {
+      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 58%, var(--blue) 100%);
+      color: var(--white);
+      padding: 26px 20px 56px;
+      text-align: center;
+      position: relative;
+    }
+
+    .sub-hero-line {
+      width: 50px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--yellow), var(--orange));
+      margin: 0 auto 12px;
+    }
+
+    .sub-hero-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--white);
+    }
+
+    /* Overlapping Elevated White Card (Signature pattern from reference) */
+    .overlap-card {
+      position: relative;
+      z-index: 2;
+      margin: -34px 14px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(10, 51, 102, 0.08);
+      box-shadow: var(--shadow-card);
+      padding: 24px 18px 22px;
+    }
+
+    /* Section Header with reference-style 50px accent bar */
+    .section-heading-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .section-accent-bar {
+      width: 50px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    /* Home Branch Buttons (reference stacked rounded action tiles) */
+    .branch-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .branch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 74px;
+      padding: 15px 14px;
+      border-radius: var(--radius-btn);
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+      border: 1.5px solid var(--navy);
+      box-shadow: 0 8px 20px rgba(10, 51, 102, 0.18);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .branch-btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+    }
+
+    .branch-btn-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .branch-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .branch-btn-text {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--white);
+      text-align: right;
+    }
+
+    .chevron-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Home Eye-Catching Offers & Prize Banner */
+    .prize-banner-wrap {
+      padding: 0 14px 28px;
+    }
+
+    .prize-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      min-height: 82px;
+      padding: 18px 18px;
+      border-radius: var(--radius-card);
+      text-decoration: none;
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 48%, #f59e0b 100%);
+      color: var(--white);
+      border: 2px solid #fde047;
+      box-shadow: var(--shadow-offer);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .prize-banner::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -15%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(254, 240, 138, 0.22);
+      pointer-events: none;
+    }
+
+    .prize-banner:active {
+      transform: scale(0.98);
+    }
+
+    .prize-icon-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fef9c3;
+    }
+
+    .prize-banner-text {
+      flex: 1;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--white);
+      text-shadow: 0 1px 2px rgba(124, 45, 18, 0.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    .prize-arrow-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--orange-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(124, 45, 18, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Branch Action Buttons */
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 64px;
+      padding: 13px 16px;
+      border-radius: var(--radius-btn);
+      text-decoration: none;
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.13s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+      background: var(--blue-soft);
+    }
+
+    .action-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .action-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--white);
+    }
+
+    .action-icon--call {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+    }
+
+    .action-icon--wa {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .action-icon--maps {
+      background: linear-gradient(135deg, #0d5a96, #0284c7);
+    }
+
+    .action-icon--fb {
+      background: linear-gradient(135deg, #1877f2, #1d4ed8);
+    }
+
+    .action-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      min-width: 0;
+    }
+
+    .action-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .action-sub {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--blue);
+      direction: ltr;
+      unicode-bidi: embed;
+      text-align: right;
+    }
+
+    .action-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Huge Bold Vivid "عروضنا" CTA Button on Branch Screens */
+    .offers-mega-wrap {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .offers-mega-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 76px;
+      padding: 18px 22px;
+      border-radius: var(--radius-btn);
+      text-decoration: none;
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 45%, #fbbf24 100%);
+      color: var(--white);
+      border: 2.5px solid #fef08a;
+      box-shadow: 0 12px 28px rgba(234, 88, 12, 0.38);
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 4px rgba(124, 45, 18, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .offers-mega-btn:active {
+      transform: scale(0.975);
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.34);
+    }
+
+    .branch-footer-nav {
+      display: flex;
+      justify-content: center;
+      padding: 2px 14px 28px;
+    }
+
+    .pill-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 26px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--navy);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--navy);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .pill-outline-btn:active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Offers Screen Tabs (Reference navy-fill active / navy-outline inactive) */
+    .offers-tabs-card {
+      position: relative;
+      z-index: 2;
+      margin: -30px 14px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(10, 51, 102, 0.08);
+      box-shadow: var(--shadow-card);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      min-height: 54px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(10, 51, 102, 0.22);
+    }
+
+    .tab-btn[aria-selected="true"].tab-btn--offers {
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+      border-color: #ea580c;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.26);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 0 14px 20px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Product Cards Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .product-card:active {
+      transform: scale(0.985);
+    }
+
+    .product-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .product-card--featured {
+      grid-column: 1 / -1;
+      border: 1.5px solid #fb923c;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.12);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      background: var(--navy-deep);
+      overflow: hidden;
+    }
+
+    .product-card:not(.product-card--wide):not(.product-card--featured) .product-img-wrap {
+      aspect-ratio: 1 / 1.16;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .product-card:not(.product-card--wide):not(.product-card--featured) .product-img-wrap img {
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .offer-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      color: var(--white);
+      font-size: 0.74rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+      margin-bottom: 4px;
+    }
+
+    .product-body {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      justify-content: flex-start;
+    }
+
+    .product-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .product-title--ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+
+    .product-card--wide .product-title,
+    .product-card--featured .product-title {
+      font-size: 1rem;
+    }
+
+    .product-offer-line {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--orange-deep);
+      line-height: 1.45;
+    }
+
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .price-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #c2410c;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* End-of-Offers Reward Section */
+    .reward-section {
+      padding: 6px 14px 32px;
+    }
+
+    .reward-card {
+      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 65%, var(--blue) 100%);
+      color: var(--white);
+      border-radius: var(--radius-card);
+      border: 2px solid var(--yellow);
+      box-shadow: 0 12px 30px rgba(10, 51, 102, 0.22);
+      padding: 22px 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reward-icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+    }
+
+    .reward-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.72;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .reward-wa-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .reward-wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 56px;
+      padding: 11px 13px;
+      border-radius: var(--radius-btn);
+      text-decoration: none;
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.32);
+      transition: transform 0.13s ease, filter 0.16s ease;
+    }
+
+    .reward-wa-btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.94);
+    }
+
+    .reward-wa-btn-inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .reward-wa-num {
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      direction: ltr;
+      unicode-bidi: embed;
+      flex-shrink: 0;
+    }
+
+    /* Footer Band (Reference deep navy footer feel) */
+    .site-footer {
+      margin-top: auto;
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.86);
+      padding: 16px 18px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-top: 3px solid var(--blue);
+    }
+
+    /* Mobile Navigation Drawer (Reference asymmetrical top corner radius) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 34, 71, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(82vw, 310px);
+      background: #f5f8fc;
+      border-radius: 0 64px 0 0;
+      padding: 22px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: -8px 0 32px rgba(6, 34, 71, 0.25);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 54px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .drawer-link.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .drawer-link--offer {
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      border-color: #ea580c;
+      color: var(--white);
+    }
+
+    /* Image Lightbox Viewer */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 22, 46, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(10, 51, 102, 0.85);
+      color: var(--white);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      max-width: 420px;
+    }
+
+    /* Small phone refinements */
+    @media (max-width: 360px) {
+      .brand-name {
+        font-size: 0.96rem;
+      }
+      .branch-btn-text {
+        font-size: 1rem;
+      }
+      .products-grid {
+        gap: 9px;
+      }
+      .product-title {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Faint (~6% opacity) enlarged logo background watermark -->
+  <div class="bg-watermark" aria-hidden="true">
+    <img src="images/logo.jpg" alt="">
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="topbar">
+      <a href="#home" class="brand-link" aria-label="الرئيسية - صيدليات نيو بيراميدز">
+        <img src="images/logo.jpg" alt="لوجو صيدليات نيو بيراميدز" class="brand-thumb">
+        <span class="brand-name">صيدليات نيو بيراميدز</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="#home" id="backBtn" class="nav-back-btn" aria-label="العودة للرئيسية">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          <span>الرئيسية</span>
+        </a>
+        <button type="button" id="menuOpenBtn" class="menu-trigger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navDrawer">
+          <span class="menu-ring"></span>
+          <span class="menu-ring"></span>
+          <span class="menu-ring"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== SCREEN 1: HOME ==================== -->
+      <section id="screen-home" class="screen active" aria-label="الرئيسية">
+        <div class="hero-cover">
+          <div class="cover-logo-frame">
+            <img src="images/logo.jpg" alt="صيدليات نيو بيراميدز - New Pyramids Pharmacies" loading="eager">
+          </div>
+        </div>
+
+        <div class="overlap-card">
+          <div class="section-heading-wrap">
+            <span class="section-accent-bar" aria-hidden="true"></span>
+            <h1 class="section-title">فروعنا</h1>
+          </div>
+
+          <div class="branch-stack">
+            <a href="#faisal" class="branch-btn">
+              <span class="branch-btn-main">
+                <span class="branch-icon-box" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span class="branch-btn-text">فرع فيصل: د/ إيهاب رأفت</span>
+              </span>
+              <span class="chevron-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a href="#haram" class="branch-btn">
+              <span class="branch-btn-main">
+                <span class="branch-icon-box" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span class="branch-btn-text">فرع الهرم: صيدلية / يحيى</span>
+              </span>
+              <span class="chevron-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="prize-banner-wrap">
+          <a href="#offers" class="prize-banner">
+            <span class="prize-icon-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </span>
+            <span class="prize-banner-text">ادخل قسم العروض لتكسب جائزتك</span>
+            <span class="prize-arrow-pill" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: FAISAL BRANCH ==================== -->
+      <section id="screen-faisal" class="screen" aria-label="فرع فيصل">
+        <div class="sub-hero">
+          <div class="sub-hero-line" aria-hidden="true"></div>
+          <h1 class="sub-hero-title">فرع فيصل: د/ إيهاب رأفت</h1>
+        </div>
+
+        <div class="overlap-card">
+          <div class="action-list">
+            <a href="tel:01092320477" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--call" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">اتصال هاتفي</span>
+                  <span class="action-sub">01092320477</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a href="https://wa.me/201092320477" target="_blank" rel="noopener noreferrer" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--wa" aria-hidden="true">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">واتساب</span>
+                  <span class="action-sub">01092320477</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a href="https://maps.app.goo.gl/GCt3oJCFtggKUPDG7" target="_blank" rel="noopener noreferrer" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--maps" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">خرائط جوجل</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a href="https://www.facebook.com/share/18peRbD2yf/" target="_blank" rel="noopener noreferrer" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--fb" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">صفحة فيسبوك</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="offers-mega-wrap">
+            <a href="#offers" class="offers-mega-btn">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span>عروضنا</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="branch-footer-nav">
+          <a href="#haram" class="pill-outline-btn">فرع الهرم: صيدلية / يحيى</a>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: HARAM BRANCH ==================== -->
+      <section id="screen-haram" class="screen" aria-label="فرع الهرم">
+        <div class="sub-hero">
+          <div class="sub-hero-line" aria-hidden="true"></div>
+          <h1 class="sub-hero-title">فرع الهرم: صيدلية / يحيى</h1>
+        </div>
+
+        <div class="overlap-card">
+          <div class="action-list">
+            <a href="tel:01018137610" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--call" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">اتصال هاتفي</span>
+                  <span class="action-sub">01018137610</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a href="https://wa.me/201018137606" target="_blank" rel="noopener noreferrer" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--wa" aria-hidden="true">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">واتساب</span>
+                  <span class="action-sub">01018137606</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a href="https://maps.app.goo.gl/nUoeErdPPf3hNFKJ6" target="_blank" rel="noopener noreferrer" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--maps" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">خرائط جوجل</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+
+            <a href="https://www.facebook.com/share/18peRbD2yf/" target="_blank" rel="noopener noreferrer" class="action-btn">
+              <span class="action-btn-left">
+                <span class="action-icon action-icon--fb" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </span>
+                <span class="action-meta">
+                  <span class="action-label">صفحة فيسبوك</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="offers-mega-wrap">
+            <a href="#offers" class="offers-mega-btn">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span>عروضنا</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="branch-footer-nav">
+          <a href="#faisal" class="pill-outline-btn">فرع فيصل: د/ إيهاب رأفت</a>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: OFFERS ==================== -->
+      <section id="screen-offers" class="screen" aria-label="العروض">
+        <div class="sub-hero">
+          <div class="sub-hero-line" aria-hidden="true"></div>
+          <h1 class="sub-hero-title">عروضنا</h1>
+        </div>
+
+        <div class="offers-tabs-card" role="tablist" aria-label="أقسام العروض">
+          <button type="button" id="tab-cosmetics" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-cosmetics" data-tab="cosmetics">
+            <span>كوزماتيكس</span>
+          </button>
+          <button type="button" id="tab-pharmacy" class="tab-btn tab-btn--offers" role="tab" aria-selected="false" aria-controls="panel-pharmacy" data-tab="pharmacy">
+            <span>عروض الصيدلية</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Cosmetics -->
+        <div id="panel-cosmetics" class="tab-panel active" role="tabpanel" aria-labelledby="tab-cosmetics">
+          <div class="products-grid" id="cosmeticsGrid"></div>
+        </div>
+
+        <!-- Tab 2: Pharmacy Offers -->
+        <div id="panel-pharmacy" class="tab-panel" role="tabpanel" aria-labelledby="tab-pharmacy">
+          <div class="products-grid" id="pharmacyGrid"></div>
+        </div>
+
+        <!-- End-of-Offers Prize Section -->
+        <div class="reward-section">
+          <div class="reward-card">
+            <div class="reward-icon-circle" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <p class="reward-text">إذا وصلت إلى هنا انشر الموقع لعشرة من أصحابك واعمل برنت سكرين وابعته على واتس أحد الفرعين لتكسب جائزتك</p>
+            <div class="reward-wa-grid">
+              <a href="https://wa.me/201092320477" target="_blank" rel="noopener noreferrer" class="reward-wa-btn">
+                <span class="reward-wa-btn-inner">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>واتساب فرع فيصل</span>
+                </span>
+                <span class="reward-wa-num">01092320477</span>
+              </a>
+
+              <a href="https://wa.me/201018137606" target="_blank" rel="noopener noreferrer" class="reward-wa-btn">
+                <span class="reward-wa-btn-inner">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>واتساب فرع الهرم</span>
+                </span>
+                <span class="reward-wa-num">01018137606</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      صيدليات نيو بيراميدز
+    </footer>
+  </div>
+
+  <!-- Navigation Drawer -->
+  <div id="navDrawer" class="drawer-backdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية">
+      <div class="drawer-header">
+        <span class="brand-name">صيدليات نيو بيراميدز</span>
+        <button type="button" id="menuCloseBtn" class="drawer-close" aria-label="إغلاق القائمة">&times;</button>
+      </div>
+      <nav class="drawer-nav" aria-label="التنقل">
+        <a href="#home" class="drawer-link" data-nav="home">الرئيسية</a>
+        <a href="#faisal" class="drawer-link" data-nav="faisal">فرع فيصل: د/ إيهاب رأفت</a>
+        <a href="#haram" class="drawer-link" data-nav="haram">فرع الهرم: صيدلية / يحيى</a>
+        <a href="#offers" class="drawer-link drawer-link--offer" data-nav="offers">عروضنا</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" aria-hidden="true">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="إغلاق">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // All product names, badges, prices, and discounts below appear verbatim on the corresponding images.
+      var cosmeticsItems = [
+        { img: 'images/1.jpg', name: 'The Ordinary — Glycolic Acid 7% Exfoliating Toner', ltr: true },
+        { img: 'images/2.jpg', name: 'La Roche-Posay — Effaclar / Effaclar H Iso-Biome', ltr: true },
+        { img: 'images/3.jpg', name: 'ISISPHARMA — Neotone Serum & Eyes', ltr: true },
+        { img: 'images/4.jpg', name: 'Bioderma — Sébium Gel Moussant', ltr: true },
+        { img: 'images/5.jpg', name: 'Alejon — Corrective Foundation SPF 50+', ltr: true },
+        { img: 'images/6.jpg', name: 'ACM — Sébionex', ltr: true },
+        { img: 'images/7.jpg', name: 'Vichy — Liftactiv Eye Care', ltr: true },
+        { img: 'images/8.jpg', name: 'ISISPHARMA — Neotone Serum', badge: 'عرض خاص', ltr: true },
+        { img: 'images/9.jpg', name: 'Capixy — مجموعة العناية بالشعر' },
+        { img: 'images/10.jpg', name: 'La Roche-Posay — Effaclar Lotion', ltr: true },
+        { img: 'images/11.jpg', name: 'La Roche-Posay — Cicaplast Balm B5', ltr: true },
+        { img: 'images/12.jpg', name: 'Vichy — Liftactiv Collagen Specialist 16', ltr: true }
+      ];
+
+      var pharmacyOffersItems = [
+        {
+          img: 'images/8.jpg',
+          name: 'سيرم مضاد للتصبغات — ISISPHARMA Neotone Serum',
+          badge: 'عرض خاص',
+          featured: true
+        },
+        {
+          img: 'images/more-1.jpg',
+          name: 'عروض ومنتجات الصيدلية وأكثر بكثير',
+          badge: 'عرض خاص',
+          tags: [
+            'Evaneotrim — خصم خاص 1500 بدلاً من 1598',
+            'ReNu — عرض خاص ميست هدية'
+          ],
+          wide: true
+        },
+        {
+          img: 'images/more-2.jpg',
+          name: 'نواقص الأدوية في الصيدلية وأكثر بكثير',
+          wide: true
+        }
+      ];
+
+      function createCard(item) {
+        var card = document.createElement('article');
+        card.className = 'product-card' +
+          (item.wide ? ' product-card--wide' : '') +
+          (item.featured ? ' product-card--featured' : '');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', item.name);
+
+        var imgWrap = document.createElement('div');
+        imgWrap.className = 'product-img-wrap';
+
+        var img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.name;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        imgWrap.appendChild(img);
+
+        var body = document.createElement('div');
+        body.className = 'product-body';
+
+        if (item.badge) {
+          var badge = document.createElement('span');
+          badge.className = 'offer-badge';
+          badge.textContent = item.badge;
+          body.appendChild(badge);
+        }
+
+        var title = document.createElement('h2');
+        title.className = 'product-title' + (item.ltr ? ' product-title--ltr' : '');
+        title.textContent = item.name;
+        body.appendChild(title);
+
+        if (item.tags && item.tags.length) {
+          var tagsWrap = document.createElement('div');
+          tagsWrap.className = 'product-tags';
+          item.tags.forEach(function (t) {
+            var pill = document.createElement('span');
+            pill.className = 'price-pill';
+            pill.textContent = t;
+            tagsWrap.appendChild(pill);
+          });
+          body.appendChild(tagsWrap);
+        }
+
+        card.appendChild(imgWrap);
+        card.appendChild(body);
+
+        function openZoom() {
+          openLightbox(item.img, item.name);
+        }
+
+        card.addEventListener('click', openZoom);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openZoom();
+          }
+        });
+
+        return card;
+      }
+
+      var cosmeticsGrid = document.getElementById('cosmeticsGrid');
+      cosmeticsItems.forEach(function (item) {
+        cosmeticsGrid.appendChild(createCard(item));
+      });
+
+      var pharmacyGrid = document.getElementById('pharmacyGrid');
+      pharmacyOffersItems.forEach(function (item) {
+        pharmacyGrid.appendChild(createCard(item));
+      });
+
+      // Hash Router
+      var screens = {
+        home: document.getElementById('screen-home'),
+        faisal: document.getElementById('screen-faisal'),
+        haram: document.getElementById('screen-haram'),
+        offers: document.getElementById('screen-offers')
+      };
+      var backBtn = document.getElementById('backBtn');
+      var drawerLinks = document.querySelectorAll('.drawer-link');
+
+      function setOffersTab(tabName) {
+        var isPharmacy = tabName === 'pharmacy';
+        var tabCosmetics = document.getElementById('tab-cosmetics');
+        var tabPharmacy = document.getElementById('tab-pharmacy');
+        var panelCosmetics = document.getElementById('panel-cosmetics');
+        var panelPharmacy = document.getElementById('panel-pharmacy');
+
+        tabCosmetics.setAttribute('aria-selected', isPharmacy ? 'false' : 'true');
+        tabPharmacy.setAttribute('aria-selected', isPharmacy ? 'true' : 'false');
+        panelCosmetics.classList.toggle('active', !isPharmacy);
+        panelPharmacy.classList.toggle('active', isPharmacy);
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetTab = btn.getAttribute('data-tab');
+          setOffersTab(targetTab);
+        });
+      });
+
+      function renderRoute() {
+        var rawHash = (window.location.hash || '#home').replace(/^#/, '').toLowerCase();
+        var parts = rawHash.split('/');
+        var route = parts[0];
+
+        if (!screens[route]) {
+          route = 'home';
+        }
+
+        Object.keys(screens).forEach(function (key) {
+          screens[key].classList.toggle('active', key === route);
+        });
+
+        backBtn.classList.toggle('visible', route !== 'home');
+
+        drawerLinks.forEach(function (link) {
+          var nav = link.getAttribute('data-nav');
+          link.classList.toggle('active', nav === route && nav !== 'offers');
+        });
+
+        if (route === 'offers' && parts[1] === 'pharmacy') {
+          setOffersTab('pharmacy');
+        } else if (route === 'offers' && parts[1] === 'cosmetics') {
+          setOffersTab('cosmetics');
+        }
+
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      window.addEventListener('hashchange', renderRoute);
+
+      // Drawer
+      var drawer = document.getElementById('navDrawer');
+      var menuOpenBtn = document.getElementById('menuOpenBtn');
+      var menuCloseBtn = document.getElementById('menuCloseBtn');
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      menuOpenBtn.addEventListener('click', openDrawer);
+      menuCloseBtn.addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', function (e) {
+        if (e.target === drawer) closeDrawer();
+      });
+
+      // Lightbox
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var lightboxClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeDrawer();
+        }
+      });
+
+      // Initial render
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
